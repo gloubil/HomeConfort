@@ -34,7 +34,25 @@ def simulate():
     data["on"] = Lamp.ON
     data["brightness"] = Lamp.BRIGHTNESS
     # req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
-    return data 
+    return data, 200
+
+
+@app.route("/properties", methods=["GET"])
+def getProperties():
+    return {"properties" : ["on", "brightness"]}, 200
+
+@app.route("/actions", methods=["GET"])
+def getProperties():
+    return {"actions" : ["toggle", "setBrightness"]}, 200
+
+@app.route("/on", methods=["GET"])
+def getOn():
+    return {"on" : Lamp.ON}, 200
+
+@app.route("/brightness", methods=["GET"])
+def getBrightness():
+    return {"brightness" : Lamp.BRIGHTNESS}, 200
+
 
 if __name__ == "__main__":
     print("Initialisation...")

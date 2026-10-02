@@ -26,7 +26,21 @@ def simulate():
     data={"model" : "motionSensor"}
     data["lastMotion"] = MotionSensor.LAST_MOTION
     # req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
-    return data 
+    return data, 200
+
+
+@app.route("/properties", methods=["GET"])
+def getProperties():
+    return {"properties" : ["lastMotion"]}, 200
+
+@app.route("/actions", methods=["GET"])
+def getProperties():
+    return {"actions" : ["motion"]}, 200
+
+@app.route("/lastMotion", methods=["GET"])
+def getLastMotion():
+    return {"lastMotion" : MotionSensor.LAST_MOTION}, 200
+
 
 if __name__ == "__main__":
     print("Initialisation...")
