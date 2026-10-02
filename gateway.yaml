@@ -1,0 +1,179 @@
+openapi: 3.0.2
+info:
+  version: 1.0.0
+  title: Router
+components:
+  schemas:
+    Thing:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        baseUrl:
+          type: string
+        model:
+          type: string
+    UnregisteredThing:
+      type: object
+      properties:
+        name:
+          type: string
+        baseUrl:
+          type: string
+        model:
+          type: string
+paths:
+  /things:
+    post:
+      summary: Thing Registration
+      description: Register a thing
+      requestBody:
+        x-body-name: unregistered_thing
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnregisteredThing'
+        required: true
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
+        '400':
+          description: Invalid thing
+    get:
+      summary: List things
+      description: List all things registered
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Thing'
+  /things/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: id of the thing
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Thing Details
+      description: Get details from a thing
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
+        '404':
+          description: Thing not found
+    delete:
+      summary: Delete thing
+      description: Delete a thing
+      responses:
+        '200':
+          description: Success
+        '404':
+          description: Thing not found
+  /things/{id}/properties:
+    parameters:
+      - name: id
+        in: path
+        description: id of the thing
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Get all properties
+      description: Get all the properties of a thing
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+  /things/{id}/properties/{name}:
+    parameters:
+      - name: id
+        in: path
+        description: id of the thing
+        required: true
+        schema:
+          type: integer
+      - name: name
+        in: path
+        description: name of the property
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get thing property
+      description: Get a single property of a thing
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+  /things/{id}/actions/{name}:
+    parameters:
+      - name: id
+        in: path
+        description: id of the thing
+        required: true
+        schema:
+          type: integer
+      - name: name
+        in: path
+        description: name of the action
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Action thing
+      description: Push the action of a thing
+      responses:
+        '200':
+          description: Success
+  /things/{id}/automation/resume:
+    parameters:
+      - name: id
+        in: path
+        description: id of the thing
+        required: true
+        schema:
+          type: integer
+    post:
+      summary: Resume Automation
+      description: Resume the automation of a thing
+      responses:
+        '200':
+          description: Success
+  /events:
+    post:
+      summary: Trigger Event
+      description: Trigger an event
+      responses:
+        '200':
+          description: Success
+  /events/stream:
+    get:
+      summary: Get Event Stream
+      description: Get the event stream
+      responses:
+        '200':
+          description: Success

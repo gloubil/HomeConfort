@@ -1,0 +1,242 @@
+openapi: 3.0.2
+info:
+  title: Router
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /events:
+    post:
+      description: Trigger an event
+      operationId: events_post
+      responses:
+        "200":
+          description: Success
+      summary: Trigger Event
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /events/stream:
+    get:
+      description: Get the event stream
+      operationId: events_stream_get
+      responses:
+        "200":
+          description: Success
+      summary: Get Event Stream
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things:
+    get:
+      description: List all things registered
+      operationId: things_get
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Thing'
+                type: array
+          description: Success
+      summary: List things
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+    post:
+      description: Register a thing
+      operationId: things_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnregisteredThing'
+        required: true
+        x-body-name: unregistered_thing
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
+          description: Success
+        "400":
+          description: Invalid thing
+      summary: Thing Registration
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things/{id}:
+    delete:
+      description: Delete a thing
+      operationId: things_id_delete
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          description: Success
+        "404":
+          description: Thing not found
+      summary: Delete thing
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+    get:
+      description: Get details from a thing
+      operationId: things_id_get
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
+          description: Success
+        "404":
+          description: Thing not found
+      summary: Thing Details
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things/{id}/actions/{name}:
+    post:
+      description: Push the action of a thing
+      operationId: things_id_actions_name_post
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: name of the action
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: Success
+      summary: Action thing
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things/{id}/automation/resume:
+    post:
+      description: Resume the automation of a thing
+      operationId: things_id_automation_resume_post
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          description: Success
+      summary: Resume Automation
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things/{id}/properties:
+    get:
+      description: Get all the properties of a thing
+      operationId: things_id_properties_get
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: object
+                type: array
+          description: Success
+      summary: Get all properties
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+  /things/{id}/properties/{name}:
+    get:
+      description: Get a single property of a thing
+      operationId: things_id_properties_name_get
+      parameters:
+      - description: id of the thing
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: name of the property
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+          description: Success
+      summary: Get thing property
+      x-openapi-router-controller: openapi_server.controllers.default_controller
+components:
+  schemas:
+    Thing:
+      example:
+        baseUrl: baseUrl
+        name: name
+        model: model
+        id: 0
+      properties:
+        id:
+          title: id
+          type: integer
+        name:
+          title: name
+          type: string
+        baseUrl:
+          title: baseUrl
+          type: string
+        model:
+          title: model
+          type: string
+      title: Thing
+      type: object
+    UnregisteredThing:
+      example:
+        baseUrl: baseUrl
+        name: name
+        model: model
+      properties:
+        name:
+          title: name
+          type: string
+        baseUrl:
+          title: baseUrl
+          type: string
+        model:
+          title: model
+          type: string
+      title: UnregisteredThing
+      type: object

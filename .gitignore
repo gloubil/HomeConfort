@@ -1,0 +1,5 @@
+# Virtual environnements
+Lamp/.venv
+MotionSensor/.venv
+Router/.venv
+Thermostat/.venv

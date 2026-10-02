@@ -1,0 +1,143 @@
+import connexion
+from typing import Dict
+from typing import Tuple
+from typing import Union
+
+from openapi_server.models.thing import Thing  # noqa: E501
+from openapi_server.models.unregistered_thing import UnregisteredThing  # noqa: E501
+from openapi_server import util
+
+THING_LIST = []
+next_id = 0
+
+def events_post():  # noqa: E501
+    """Trigger Event
+
+    Trigger an event # noqa: E501
+
+
+    :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def events_stream_get():  # noqa: E501
+    """Get Event Stream
+
+    Get the event stream # noqa: E501
+
+
+    :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_get():  # noqa: E501
+    """List things
+
+    List all things registered # noqa: E501
+
+
+    :rtype: Union[List[Thing], Tuple[List[Thing], int], Tuple[List[Thing], int, Dict[str, str]]
+    """
+    return THING_LIST, 200
+
+
+def things_id_actions_name_post(id, name):  # noqa: E501
+    """Action thing
+
+    Push the action of a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+    :param name: name of the action
+    :type name: str
+
+    :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_id_automation_resume_post(id):  # noqa: E501
+    """Resume Automation
+
+    Resume the automation of a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+
+    :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_id_delete(id):  # noqa: E501
+    """Delete thing
+
+    Delete a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+
+    :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_id_get(id):  # noqa: E501
+    """Thing Details
+
+    Get details from a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+
+    :rtype: Union[Thing, Tuple[Thing, int], Tuple[Thing, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_id_properties_get(id):  # noqa: E501
+    """Get all properties
+
+    Get all the properties of a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+
+    :rtype: Union[List[object], Tuple[List[object], int], Tuple[List[object], int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_id_properties_name_get(id, name):  # noqa: E501
+    """Get thing property
+
+    Get a single property of a thing # noqa: E501
+
+    :param id: id of the thing
+    :type id: int
+    :param name: name of the property
+    :type name: str
+
+    :rtype: Union[object, Tuple[object, int], Tuple[object, int, Dict[str, str]]
+    """
+    return 'do some magic!'
+
+
+def things_post(unregistered_thing):  # noqa: E501
+    """Thing Registration
+
+    Register a thing # noqa: E501
+
+    :param unregistered_thing: 
+    :type unregistered_thing: dict | bytes
+
+    :rtype: Union[Thing, Tuple[Thing, int], Tuple[Thing, int, Dict[str, str]]
+    """
+    global next_id
+    thing = unregistered_thing
+    thing["id"] = next_id
+    next_id += 1
+    THING_LIST.append(thing)
+    return thing, 201
