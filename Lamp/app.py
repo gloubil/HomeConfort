@@ -23,7 +23,8 @@ def toggle():
     return success_message, 200
 
 @app.route("/setBrightness", methods=["POST"])
-def setBrightness(val):
+def setBrightness():
+    val = request.get_json().get("val")
     Lamp.setBrightness(val)
     return success_message, 200
 

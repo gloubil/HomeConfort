@@ -1,4 +1,4 @@
-from time import time
+import datetime
 
 class MotionSensor:
 
@@ -7,4 +7,4 @@ class MotionSensor:
     # Actions
     @staticmethod
     def simulateMotion():
-        MotionSensor.LAST_MOTION = time()
+        MotionSensor.LAST_MOTION = datetime.datetime.now().isoformat()
