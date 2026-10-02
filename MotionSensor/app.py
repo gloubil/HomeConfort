@@ -8,6 +8,8 @@ success_message = {"success" : True}
 
 ROUTER_PORT = 8080
 PORT = 8083
+GATEWAY_ON = False
+
 
 registration_body = {
     "name" : "HomeMotionSensor",
@@ -23,9 +25,11 @@ def motion():
 
 @app.route("/simulate", methods=["POST"])
 def simulate():
+    global GATEWAY_ON
     data={"model" : "motionSensor"}
     data["lastMotion"] = MotionSensor.LAST_MOTION
-    # req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
+    if GATEWAY_ON:
+        req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
     return data, 200
 
 
@@ -46,4 +50,5 @@ if __name__ == "__main__":
     print("Initialisation...")
     print("Registering to the gateway")
     # response = req.post(url=f"http://localhost:{ROUTER_PORT}/thing", json=registration_body)
+    # GATEWAY_ON = True
     app.run(port=PORT)
