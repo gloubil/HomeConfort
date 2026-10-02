@@ -2,7 +2,7 @@ import connexion
 from typing import Dict
 from typing import Tuple
 from typing import Union
-
+import requests as req
 from openapi_server.models.thing import Thing  # noqa: E501
 from openapi_server.models.unregistered_thing import UnregisteredThing  # noqa: E501
 from openapi_server import util
@@ -81,7 +81,12 @@ def things_id_delete(id):  # noqa: E501
 
     :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
     """
-    return 'do some magic!'
+    for i, thing in enumerate(THING_LIST):
+        if thing.get("id") == id:
+            THING_LIST.pop(i)
+            return {"success" : True}, 200
+    return {"error" : "thing not found"}, 404
+    
 
 
 def things_id_get(id):  # noqa: E501
@@ -94,7 +99,10 @@ def things_id_get(id):  # noqa: E501
 
     :rtype: Union[Thing, Tuple[Thing, int], Tuple[Thing, int, Dict[str, str]]
     """
-    return 'do some magic!'
+    for thing in THING_LIST:
+        if thing.get("id") == id:
+            return thing, 200
+    return {"error" : "thing not found"}, 404
 
 
 def things_id_properties_get(id):  # noqa: E501
@@ -107,7 +115,16 @@ def things_id_properties_get(id):  # noqa: E501
 
     :rtype: Union[List[object], Tuple[List[object], int], Tuple[List[object], int, Dict[str, str]]
     """
-    return 'do some magic!'
+    thing, _ = things_id_get(id)
+    baseUrl = thing.get("baseUrl", None)
+    if baseUrl == None:
+        return {"error" : "thing not found"}, 404
+    response = req.get(url=f"{baseUrl}/properties")
+    if response:
+        return response.json(), 200
+    return {"error" : "thing not found"}, 404
+
+
 
 
 def things_id_properties_name_get(id, name):  # noqa: E501
@@ -122,7 +139,15 @@ def things_id_properties_name_get(id, name):  # noqa: E501
 
     :rtype: Union[object, Tuple[object, int], Tuple[object, int, Dict[str, str]]
     """
-    return 'do some magic!'
+    thing, _ = things_id_get(id)
+    baseUrl = thing.get("baseUrl", None)
+    if baseUrl == None:
+        return {"error" : "thing not found"}, 404
+    response = req.get(url=f"{baseUrl}/{name}")
+    if response:
+        return response.json(), 200
+    return {"error" : "thing not found"}, 404
+    
 
 
 def things_post(unregistered_thing):  # noqa: E501
