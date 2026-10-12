@@ -13,7 +13,6 @@ def main():
                 pythonic_params=True)
 
     app.run(port=8080)
-    print("SHUTTING DOWN SERVER")
 
 
 if __name__ == '__main__':

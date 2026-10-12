@@ -10,15 +10,24 @@ from openapi_server import util
 THING_LIST = []
 next_id = 0
 
-def events_post():  # noqa: E501
+
+def events_post(body):  # noqa: E501
     """Trigger Event
 
     Trigger an event # noqa: E501
 
+    :param body: 
+    :type body: 
 
     :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
     """
-    return 'do some magic!'
+    model = body.get("model", None)
+
+    if model == None:
+        return {"error" : "No model in request"}
+
+
+    return body
 
 
 def events_stream_get():  # noqa: E501

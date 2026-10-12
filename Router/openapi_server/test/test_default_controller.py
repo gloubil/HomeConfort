@@ -15,12 +15,16 @@ class TestDefaultController(BaseTestCase):
 
         Trigger Event
         """
+        body = None
         headers = { 
+            'Content-Type': 'application/json',
         }
         response = self.client.open(
             '/events',
             method='POST',
-            headers=headers)
+            headers=headers,
+            data=json.dumps(body),
+            content_type='application/json')
         self.assert200(response,
                        'Response body is : ' + response.data.decode('utf-8'))
 
