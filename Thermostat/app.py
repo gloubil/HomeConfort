@@ -16,6 +16,10 @@ registration_body = {
     "model" : "thermostat"
 } 
 
+# Actions
+@app.route("/actions", methods=["GET"])
+def get_actions():
+    return {"actions" : ["setTarget", "setHeat", "setOff", "setEco"]}, 200
 
 @app.route("/setTarget", methods=["POST"])
 def setTarget(value):
@@ -39,6 +43,24 @@ def setEco():
     Thermostat.setEco()
     return success_message, 200
 
+# Properties
+@app.route("/temperature", methods=["GET"])
+def get_properties():
+    return {"properties" : ["temperature", "target", "mode"]}, 200
+
+@app.route("/temperature", methods=["GET"])
+def get_temperature():
+    return {"temperature" : Thermostat.TEMPERATURE}, 200
+
+@app.route("/target", methods=["GET"])
+def get_target():
+    return {"target" : Thermostat.TARGET}, 200
+
+@app.route("/mode", methods=["GET"])
+def get_mode():
+    return {"mode" : Thermostat.MODE}, 200
+
+
 @app.route("/simulate", methods=["POST"])
 def simulate():
     Thermostat.simulate()
@@ -47,6 +69,7 @@ def simulate():
     data["target"] = Thermostat.TARGET
     data["mode"] = Thermostat.MODE
     req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
+    return data, 200
 
 def run_no_gateway():
     print(f"TEMPERATURE : {Thermostat.TEMPERATURE:.2f}  TARGET : {Thermostat.TARGET}    MODE : {Thermostat.MODE}")
@@ -72,7 +95,7 @@ if __name__ == "__main__":
     print("Registering to the gateway")
     try:
         response = req.post(url=f"http://localhost:{ROUTER_PORT}/thing", json=registration_body)
-        if response.status_code == 200:
+        if response.status_code == 201:
             registration_body["id"] = response.json().get("id")
             print(f"Registering DONE !\n{registration_body}")
             app.run(port=PORT)
