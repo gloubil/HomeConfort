@@ -24,6 +24,8 @@ components:
           type: string
         model:
           type: string
+    Event:
+      type: object
 paths:
   /things:
     post:
@@ -167,6 +169,12 @@ paths:
     post:
       summary: Trigger Event
       description: Trigger an event
+      requestBody:
+        x-body-name: unregistered_thing
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
       responses:
         '200':
           description: Success

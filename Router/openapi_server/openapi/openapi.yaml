@@ -9,6 +9,12 @@ paths:
     post:
       description: Trigger an event
       operationId: events_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+        x-body-name: unregistered_thing
       responses:
         "200":
           description: Success
@@ -239,4 +245,6 @@ components:
           title: model
           type: string
       title: UnregisteredThing
+      type: object
+    Event:
       type: object

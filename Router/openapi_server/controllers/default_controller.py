@@ -10,11 +10,14 @@ from openapi_server import util
 THING_LIST = []
 next_id = 0
 
-def events_post():  # noqa: E501
+
+def events_post(body=None):  # noqa: E501
     """Trigger Event
 
     Trigger an event # noqa: E501
 
+    :param body: 
+    :type body: 
 
     :rtype: Union[None, Tuple[None, int], Tuple[None, int, Dict[str, str]]
     """
