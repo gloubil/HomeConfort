@@ -170,7 +170,7 @@ paths:
       summary: Trigger Event
       description: Trigger an event
       requestBody:
-        x-body-name: unregistered_thing
+        x-body-name: body
         content:
           application/json:
             schema:

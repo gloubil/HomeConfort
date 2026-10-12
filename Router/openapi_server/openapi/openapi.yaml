@@ -14,7 +14,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Event'
-        x-body-name: unregistered_thing
+        x-body-name: body
       responses:
         "200":
           description: Success
