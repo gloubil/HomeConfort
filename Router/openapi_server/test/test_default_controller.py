@@ -62,12 +62,16 @@ class TestDefaultController(BaseTestCase):
 
         Action thing
         """
+        body = None
         headers = { 
+            'Content-Type': 'application/json',
         }
         response = self.client.open(
             '/things/{id}/actions/{name}'.format(id=56, name='name_example'),
             method='POST',
-            headers=headers)
+            headers=headers,
+            data=json.dumps(body),
+            content_type='application/json')
         self.assert200(response,
                        'Response body is : ' + response.data.decode('utf-8'))
 

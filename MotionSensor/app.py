@@ -1,6 +1,8 @@
 from MotionSensor import MotionSensor
 from flask import Flask, request
 import requests as req
+from random import randint
+import threading
 
 app = Flask("motionSensor")
 
@@ -17,10 +19,18 @@ registration_body = {
     "model" : "motionSensor"
 } 
 
+def send_event(data):
+    req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
 
 @app.route("/motion", methods=["POST"])
 def motion():
     MotionSensor.simulateMotion()
+    data={"model" : "motionSensor"}
+    data["lastMotion"] = MotionSensor.LAST_MOTION
+    data["motion"] = True
+    if GATEWAY_ON:
+        thread = threading.Thread(target=send_event, args=(data,), daemon=True)
+        thread.start()
     return success_message, 200
 
 @app.route("/simulate", methods=["POST"])
@@ -28,8 +38,8 @@ def simulate():
     global GATEWAY_ON
     data={"model" : "motionSensor"}
     data["lastMotion"] = MotionSensor.LAST_MOTION
-    if GATEWAY_ON:
-        req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
+    if randint(1,100) <= 30:
+        motion()
     return data, 200
 
 
@@ -38,7 +48,7 @@ def getProperties():
     return {"properties" : ["lastMotion"]}, 200
 
 @app.route("/actions", methods=["GET"])
-def getProperties():
+def getActions():
     return {"actions" : ["motion"]}, 200
 
 @app.route("/lastMotion", methods=["GET"])
@@ -49,6 +59,8 @@ def getLastMotion():
 if __name__ == "__main__":
     print("Initialisation...")
     print("Registering to the gateway")
-    # response = req.post(url=f"http://localhost:{ROUTER_PORT}/thing", json=registration_body)
-    # GATEWAY_ON = True
+    response = req.post(url=f"http://localhost:{ROUTER_PORT}/things", json=registration_body)
+    thing = response.json()
+    print(f"REGISTERED AS A THING WITH ID : {thing.get("id")}")
+    GATEWAY_ON = True
     app.run(port=PORT)

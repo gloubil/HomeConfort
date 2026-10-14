@@ -1,6 +1,7 @@
 from Lamp import Lamp
 from flask import Flask, request
 import requests as req
+import threading
 
 app = Flask("lamp")
 
@@ -18,17 +19,24 @@ registration_body = {
 } 
 
 
-@app.route("/toggle", methods=["POST"])
-def toggle():
-    mode = request.get_json().get("mode")
-    Lamp.toggle(mode)
+@app.route("/on", methods=["POST"])
+def setOn():
+    Lamp.toggle("ON")
+    return success_message, 200
+
+@app.route("/off", methods=["POST"])
+def setOff():
+    Lamp.toggle("OFF")
     return success_message, 200
 
 @app.route("/setBrightness", methods=["POST"])
 def setBrightness():
-    val = request.get_json().get("val")
+    val = request.get_json().get("brightness")
     Lamp.setBrightness(val)
     return success_message, 200
+
+def send_event(data):
+    req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
 
 @app.route("/simulate", methods=["POST"])
 def simulate():
@@ -37,21 +45,22 @@ def simulate():
     data["on"] = Lamp.ON
     data["brightness"] = Lamp.BRIGHTNESS
     if GATEWAY_ON:
-        req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
+        thread = threading.Thread(target=send_event, args=(data,), daemon=True)
+        thread.start()
     return data, 200
 
 
 @app.route("/properties", methods=["GET"])
 def getProperties():
-    return {"properties" : ["on", "brightness"]}, 200
+    return {"properties" : ["mode", "brightness"]}, 200
 
 @app.route("/actions", methods=["GET"])
-def getProperties():
-    return {"actions" : ["toggle", "setBrightness"]}, 200
+def getActions():
+    return {"actions" : ["on", "off", "setBrightness"]}, 200
 
-@app.route("/on", methods=["GET"])
-def getOn():
-    return {"on" : Lamp.ON}, 200
+@app.route("/mode", methods=["GET"])
+def getMode():
+    return {"mode" : Lamp.MODE}, 200
 
 @app.route("/brightness", methods=["GET"])
 def getBrightness():
@@ -61,6 +70,11 @@ def getBrightness():
 if __name__ == "__main__":
     print("Initialisation...")
     print("Registering to the gateway")
-    # response = req.post(url=f"http://localhost:{ROUTER_PORT}/thing", json=registration_body)
-    # GATEWAY_ON = True
+    try:
+        response = req.post(url=f"http://localhost:{ROUTER_PORT}/things", json=registration_body)
+        thing = response.json()
+        print(f"REGISTERED AS A THING WITH ID : {thing.get("id")}")
+        GATEWAY_ON = True
+    except:
+        print("WORKING WITHOUT GATEWAY")
     app.run(port=PORT)

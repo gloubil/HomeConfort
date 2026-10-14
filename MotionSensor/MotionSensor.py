@@ -8,3 +8,4 @@ class MotionSensor:
     @staticmethod
     def simulateMotion():
         MotionSensor.LAST_MOTION = datetime.datetime.now().isoformat()
+        print("MOTION DETECTED")
