@@ -10,18 +10,24 @@ class Thermostat:
     @staticmethod
     def setTarget(value):
         Thermostat.TARGET = value
+        print(f"NEW TARGET {value}")
 
     @staticmethod
     def setOff():
         Thermostat.MODE = "off"
+        print("MODE OFF")
 
     @staticmethod
     def setHeat():
         Thermostat.MODE = "heat"
+        print("MODE HEAT")
+
 
     @staticmethod
     def setEco():
         Thermostat.MODE = "eco"
+        print("MODE ECO")
+
 
     # Events
     @staticmethod

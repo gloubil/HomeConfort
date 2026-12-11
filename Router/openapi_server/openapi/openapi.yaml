@@ -129,6 +129,13 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+        x-body-name: body
       responses:
         "200":
           description: Success
