@@ -3,7 +3,7 @@
 import connexion
 
 from openapi_server import encoder
-from openapi_server.interface.interface_app import app_int
+from openapi_server.interface.interface_app import app_int, fast_fix_app
 
 
 def main():
@@ -15,6 +15,9 @@ def main():
                 
     # Adding Dashboard
     app.app.register_blueprint(app_int, url_prefix="/dashboard")
+
+    # Fast fixes Blueprint
+    app.app.register_blueprint(fast_fix_app, url_prefix="/")
 
     app.run(port=8080)
 

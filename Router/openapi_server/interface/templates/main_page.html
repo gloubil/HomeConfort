@@ -22,7 +22,9 @@
 
     async function pushAction(baseUrl, actionName){
         const url = baseUrl + "/actions/" + actionName;
-        const r = await fetch(url);
+        const r = await fetch(url, {
+            method: "POST",
+        });
         return await r.json();
     }
 
@@ -97,7 +99,7 @@
                 actionDiv.setAttribute("class", "thingAction");
                 actionDiv.setAttribute("actionname", actionName);
                 const p = document.createElement("p");
-                p.textContent = actionName + " :";
+                p.textContent = actionName;
                 actionDiv.appendChild(p);
                 globalActionsDiv.appendChild(actionDiv);
 

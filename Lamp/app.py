@@ -56,7 +56,12 @@ def getProperties():
 
 @app.route("/actions", methods=["GET"])
 def getActions():
-    return {"actions" : ["on", "off", "setBrightness"]}, 200
+    return {"actions" : [
+        {"name" : "on", "type" : "push"},
+        {"name" : "off", "type" : "push"},
+        {"name" : "setBrightness", "type" : "number"},
+
+    ]}, 200
 
 @app.route("/mode", methods=["GET"])
 def getMode():
