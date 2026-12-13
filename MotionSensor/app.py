@@ -49,7 +49,7 @@ def getProperties():
 
 @app.route("/actions", methods=["GET"])
 def getActions():
-    return {"actions" : ["motion"]}, 200
+    return {"actions" : [{"name" : "motion", "type" : "push"}]}, 200
 
 @app.route("/lastMotion", methods=["GET"])
 def getLastMotion():

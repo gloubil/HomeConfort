@@ -21,7 +21,13 @@ registration_body = {
 # Actions
 @app.route("/actions", methods=["GET"])
 def get_actions():
-    return {"actions" : ["setTarget", "setHeat", "setOff", "setEco"]}, 200
+    return {"actions" : [
+        {"name" : "setTarget", "type" : "number", "attribute" : "target"},
+        {"name" : "setHeat", "type" : "push"},
+        {"name" : "setOff", "type" : "push"},
+        {"name" : "setEco", "type" : "push"},
+        {"name" : "simulate", "type" : "push"},
+    ]}, 200
 
 @app.route("/setTarget", methods=["POST"])
 def setTarget():
