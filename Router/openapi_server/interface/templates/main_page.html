@@ -24,13 +24,26 @@
         const url = baseUrl + "/actions/" + actionName;
         const r = await fetch(url, {
             method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({})
+        });
+        return await r.json();
+    }
+
+    async function pushNumberAction(baseUrl, actionName, attribute, value){
+        const url = baseUrl + "/actions/" + actionName;
+        const r = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ [attribute] : Number(value)})
         });
         return await r.json();
     }
 
 </script>
 <head>
-
+<link rel="stylesheet" href="{{ url_for('.static', filename='style.css') }}">
+<title>DASHBOARD</title>
 </head>
 
 <body>
@@ -39,7 +52,7 @@
     <div class="section-content">
 
         {% for thing in things %}
-        <div class="thing" baseUrl="/things/{{ thing.id }}">
+        <div class="thing" baseUrl="/things/{{ thing.id }}" thingId="{{ thing.id }}">
             <p>ID : {{ thing.id }}</p>
             <p>Name : {{ thing.name }}</p>
             <p>Model : {{ thing.model }}</p>
@@ -61,7 +74,6 @@
         globalPropP.textContent = "Properties :";
         globalPropDiv.appendChild(globalPropP);
         const thingProperties = getThingProperties(thingDiv);
-        console.log(thingProperties);
         thingProperties.then((thingProperties) => {
             thingProperties.properties.forEach((propName) => {
                 const propertyDiv = document.createElement("div");
@@ -78,7 +90,7 @@
                     propertyValue.then((propVal) => {
                         p.textContent = propName + " : " + propVal[propName];
                     });
-                }, 5000);
+                }, 1000);
             });
         });
         thingDiv.appendChild(globalPropDiv);
@@ -92,18 +104,34 @@
         globalActionsP.textContent = "Actions :";
         globalActionsDiv.appendChild(globalActionsP);
         const thingActions = getThingActions(thingDiv);
-        console.log(thingActions);
         thingActions.then((thingActions) => {
-            thingActions.actions.forEach((actionName) => {
+            thingActions.actions.forEach((action) => {
                 const actionDiv = document.createElement("div");
                 actionDiv.setAttribute("class", "thingAction");
-                actionDiv.setAttribute("actionname", actionName);
-                const p = document.createElement("p");
-                p.textContent = actionName;
-                actionDiv.appendChild(p);
-                globalActionsDiv.appendChild(actionDiv);
-
+                actionDiv.setAttribute("actionname", action.name);
+                actionDiv.setAttribute("actiontype", action.type);
+                const button = document.createElement("button");
+                button.textContent = action.name;
+                actionDiv.appendChild(button);
+                
                 // Buttons
+                if (action.type == "push"){
+                    button.onclick = function(){pushAction(thingDiv.getAttribute("baseUrl"), action.name)};
+                } else {
+                    if (action.type == "number"){
+                        const inputNumber = document.createElement("input");
+                        const inputNumberId = "thing" + thingDiv.getAttribute("thingId") + action.name;
+                        inputNumber.setAttribute("type", "number");
+                        inputNumber.setAttribute("id", inputNumberId);
+                        inputNumber.setAttribute("value", "0");
+                        button.onclick = function(){
+                            pushNumberAction(thingDiv.getAttribute("baseUrl"), action.name, action.attribute, inputNumber.value);
+                        };
+                        actionDiv.appendChild(inputNumber);
+                    }
+                }
+
+                globalActionsDiv.appendChild(actionDiv);
             });
         });
         thingDiv.appendChild(globalActionsDiv);

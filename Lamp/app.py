@@ -59,7 +59,7 @@ def getActions():
     return {"actions" : [
         {"name" : "on", "type" : "push"},
         {"name" : "off", "type" : "push"},
-        {"name" : "setBrightness", "type" : "number"},
+        {"name" : "setBrightness", "type" : "number", "attribute" : "brightness"},
 
     ]}, 200
 

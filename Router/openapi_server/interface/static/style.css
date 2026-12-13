@@ -1,0 +1,147 @@
+:root {
+    color-scheme: light dark;
+    --fond: #edf1f4;
+    --carte: #ffffff;
+    --texte: #1d2a36;
+    --discret: #5b6b7a;
+    --bord: #cfd8e0;
+    --accent: #1f5f8b;
+    --accent-texte: #ffffff;
+    --lampe: #f2b63c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fond: #131a22;
+        --carte: #1c2631;
+        --texte: #e6edf3;
+        --discret: #9aabba;
+        --bord: #324252;
+        --accent: #7cc0ea;
+        --accent-texte: #0f1b25;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.section-title,
+.section-content {
+    max-width: 64rem;
+    margin-inline: auto;
+}
+
+.section-title {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* Grille des objets connectés */
+.section-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.thing {
+    padding: 1.25rem;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-top: 5px solid var(--lampe);
+    border-radius: 10px;
+}
+
+/* Informations générales : ID, nom, modèle, URL */
+.thing > p {
+    margin: 0.15rem 0;
+    color: var(--discret);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.thing > p:nth-of-type(2) {
+    color: var(--texte);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.globalProperties,
+.globalActions {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bord);
+}
+
+.globalProperties > p,
+.globalActions > p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+/* Propriétés */
+.thingProperty p {
+    margin: 0.35rem 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--fond);
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Actions */
+.thingAction {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.thingAction button,
+.thingAction input {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.thingAction button {
+    flex: 1;
+    background: var(--accent);
+    color: var(--accent-texte);
+    border: 1px solid var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.thingAction button:hover {
+    filter: brightness(1.12);
+}
+
+.thingAction button:active {
+    transform: translateY(1px);
+}
+
+.thingAction input {
+    width: 7rem;
+    background: var(--carte);
+    color: var(--texte);
+    border: 1px solid var(--bord);
+}
+
+.thingAction button:focus-visible,
+.thingAction input:focus-visible {
+    outline: 3px solid var(--lampe);
+    outline-offset: 2px;
+}

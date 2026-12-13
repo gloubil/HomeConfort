@@ -3,7 +3,13 @@ import os
 from openapi_server.controllers.default_controller import THING_LIST
 import requests as req
 
-app_int = Blueprint("dashboard", __name__, template_folder=os.path.join(os.path.dirname(__file__), "templates"))
+app_int = Blueprint(
+    "dashboard",
+    __name__,
+    template_folder=os.path.join(os.path.dirname(__file__), "templates"),
+    static_folder=os.path.join(os.path.dirname(__file__), "static")
+
+)
 
 fast_fix_app = Blueprint("fast_fix", __name__)
 
