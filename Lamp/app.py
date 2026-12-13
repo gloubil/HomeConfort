@@ -14,7 +14,7 @@ GATEWAY_ON = False
 
 registration_body = {
     "name" : "HomeLamp",
-    "baseUrl" : f"http://localhost:{PORT}",
+    "baseUrl" : f"http://127.0.0.1:{PORT}",
     "model" : "lamp"
 } 
 
@@ -36,7 +36,7 @@ def setBrightness():
     return success_message, 200
 
 def send_event(data):
-    req.post(url=f"http://localhost:{ROUTER_PORT}/events", json=data)
+    req.post(url=f"http://127.0.0.1:{ROUTER_PORT}/events", json=data)
 
 @app.route("/simulate", methods=["POST"])
 def simulate():

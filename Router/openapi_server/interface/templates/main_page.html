@@ -1,0 +1,112 @@
+<html>
+<script>
+    // Functions for Properties
+    async function getThingProperties(thingDiv) {
+        const url = thingDiv.getAttribute("baseUrl") + "/properties";
+        const r = await fetch(url);
+        return await r.json();
+    }
+    
+    async function updatePropertyValue(baseUrl, propName, p){
+        const url = baseUrl + "/properties/" + propName;
+        const r = await fetch(url);
+        return await r.json();
+    }
+
+    // Functions for Actions
+    async function getThingActions(thingDiv) {
+        const url = thingDiv.getAttribute("baseUrl") + "/actions";
+        const r = await fetch(url);
+        return await r.json();
+    }
+
+    async function pushAction(baseUrl, actionName){
+        const url = baseUrl + "/actions/" + actionName;
+        const r = await fetch(url);
+        return await r.json();
+    }
+
+</script>
+<head>
+
+</head>
+
+<body>
+
+    <div class="section-title">Things :</div>
+    <div class="section-content">
+
+        {% for thing in things %}
+        <div class="thing" baseUrl="/things/{{ thing.id }}">
+            <p>ID : {{ thing.id }}</p>
+            <p>Name : {{ thing.name }}</p>
+            <p>Model : {{ thing.model }}</p>
+            <p>BaseUrl : {{ thing.baseUrl }}</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+
+<script>
+
+    // Manage Properties
+    document.querySelectorAll("div.thing").forEach((thingDiv) => {
+        const globalPropDiv = document.createElement("div");
+        globalPropDiv.setAttribute("class", "globalProperties");
+        const globalPropP = document.createElement("p");
+        globalPropP.textContent = "Properties :";
+        globalPropDiv.appendChild(globalPropP);
+        const thingProperties = getThingProperties(thingDiv);
+        console.log(thingProperties);
+        thingProperties.then((thingProperties) => {
+            thingProperties.properties.forEach((propName) => {
+                const propertyDiv = document.createElement("div");
+                propertyDiv.setAttribute("class", "thingProperty");
+                propertyDiv.setAttribute("propname", propName);
+                const p = document.createElement("p");
+                p.textContent = propName + " :";
+                propertyDiv.appendChild(p);
+                globalPropDiv.appendChild(propertyDiv);
+
+                // Update property value
+                setInterval(async () => {
+                    const propertyValue = updatePropertyValue(thingDiv.getAttribute("baseUrl"), propName, p);
+                    propertyValue.then((propVal) => {
+                        p.textContent = propName + " : " + propVal[propName];
+                    });
+                }, 5000);
+            });
+        });
+        thingDiv.appendChild(globalPropDiv);
+    });
+
+    // Manage Actions
+    document.querySelectorAll("div.thing").forEach((thingDiv) => {
+        const globalActionsDiv = document.createElement("div");
+        globalActionsDiv.setAttribute("class", "globalActions");
+        const globalActionsP = document.createElement("p");
+        globalActionsP.textContent = "Actions :";
+        globalActionsDiv.appendChild(globalActionsP);
+        const thingActions = getThingActions(thingDiv);
+        console.log(thingActions);
+        thingActions.then((thingActions) => {
+            thingActions.actions.forEach((actionName) => {
+                const actionDiv = document.createElement("div");
+                actionDiv.setAttribute("class", "thingAction");
+                actionDiv.setAttribute("actionname", actionName);
+                const p = document.createElement("p");
+                p.textContent = actionName + " :";
+                actionDiv.appendChild(p);
+                globalActionsDiv.appendChild(actionDiv);
+
+                // Buttons
+            });
+        });
+        thingDiv.appendChild(globalActionsDiv);
+    });
+
+</script>
+
+</html>

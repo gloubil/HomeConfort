@@ -3,6 +3,7 @@
 import connexion
 
 from openapi_server import encoder
+from openapi_server.interface.interface_app import app_int
 
 
 def main():
@@ -11,6 +12,9 @@ def main():
     app.add_api('openapi.yaml',
                 arguments={'title': 'Router'},
                 pythonic_params=True)
+                
+    # Adding Dashboard
+    app.app.register_blueprint(app_int, url_prefix="/dashboard")
 
     app.run(port=8080)
 
